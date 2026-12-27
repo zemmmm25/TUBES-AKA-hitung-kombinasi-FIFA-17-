@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Analyzer</title>
+
+    <!-- Font pixel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Bintang pixel (dibuat oleh script.js) -->
+    <div class="bintang" id="bintang" aria-hidden="true"></div>
+
+    <!-- ===================== NAVBAR ===================== -->
+    <header class="topbar">
+        <div class="brand">
+            <span class="logo">FA</span>
+            <span class="brand-nama">Football Analyzer</span>
+        </div>
+
+        <nav class="nav-pill" aria-label="Menu utama">
+            <button type="button" class="aktif" data-tab="dashboard">Dashboard</button>
+            <button type="button" data-tab="dataset">Dataset</button>
+            <button type="button" data-tab="kalkulator">Kalkulator</button>
+            <button type="button" data-tab="benchmark">Performa</button>
+            <button type="button" data-tab="analisis">Analisis</button>
+        </nav>
+    </header>
+
+    <main class="wadah">
+
+        <!-- ===================== TAB: DASHBOARD ===================== -->
+        <section id="tab-dashboard" class="tab aktif">
+
+            <div class="hero">
+                <div class="hero-teks">
+                    <span class="lencana">Tugas Besar &middot; Analisis Kompleksitas Algoritma</span>
+                    <h1>Football Analyzer</h1>
+                    <p class="lead">
+                        Menghitung banyaknya kemungkinan kombinasi pemilihan pemain sepak bola
+                        dari dataset FIFA 17, dengan dua implementasi:
+                        <strong>iteratif</strong> (perulangan) dan <strong>rekursif</strong> (pemanggilan diri).
+                        Keduanya dibandingkan lewat running time.
+                    </p>
+                    <div class="aksi">
+                        <button type="button" class="btn utama" data-tab="kalkulator">Hitung Kombinasi</button>
+                        <button type="button" class="btn" data-tab="benchmark">Uji Performa</button>
+                    </div>
+                </div>
+                <div class="hero-gambar" id="bola" aria-hidden="true"></div>
+            </div>
+
+            <div class="grid-4">
+                <div class="kartu">
+                    <span class="label">Pemain valid</span>
+                    <span class="angka" id="statPemain">-</span>
+                    <span class="sub" id="statPemainSub">dataset belum dimuat</span>
+                </div>
+                <div class="kartu">
+                    <span class="label">Status dataset</span>
+                    <span class="badge" id="statStatus">Belum dimuat</span>
+                    <span class="sub" id="statStatusSub">FIFA17_official_data.csv</span>
+                </div>
+                <div class="kartu">
+                    <span class="label">Rentang Overall</span>
+                    <span class="angka" id="statOverall">-</span>
+                    <span class="sub">kolom Overall</span>
+                </div>
+                <div class="kartu">
+                    <span class="label">Kompleksitas waktu</span>
+                    <span class="angka">&Theta;(n)</span>
+                    <span class="sub">iteratif dan rekursif</span>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="kartu besar">
+                    <h2>Cara kerja</h2>
+                    <ol class="langkah">
+                        <li><span class="no">1</span>
+                            <span>Muat dataset <code>FIFA17_official_data.csv</code>. Jumlah pemain menjadi batas atas n.</span></li>
+                        <li><span class="no">2</span>
+                            <span>Isi n (pemain tersedia) dan r (pemain dipilih), pilih metode, lalu hitung
+                                  <code>C(n, r) = n! / (r! (n&minus;r)!)</code>.</span></li>
+                        <li><span class="no">3</span>
+                            <span>Jalankan benchmark pada berbagai ukuran n. Tiap ukuran diukur rata-rata dari 1000 kali eksekusi.</span></li>
+                        <li><span class="no">4</span>
+                            <span>Bandingkan tabel dan grafik running time, lalu lihat jumlah operasi dan batas stack overflow rekursif.</span></li>
+                    </ol>
+                </div>
+
+                <div class="kartu besar sorot">
+                    <h2>Analisis terakhir</h2>
+                    <dl class="rincian">
+                        <dt>Perhitungan</dt>
+                        <dd id="lastHitung">Belum ada perhitungan</dd>
+                        <dt>Hasil C(n, r)</dt>
+                        <dd id="lastHasil">-</dd>
+                        <dt>Waktu hitung</dt>
+                        <dd id="lastWaktu">-</dd>
+                        <dt>Benchmark</dt>
+                        <dd id="lastBenchmark">Belum dijalankan</dd>
+                        <dt>Dicatat</dt>
+                        <dd id="lastCatat">-</dd>
+                    </dl>
+                    <div class="aksi">
+                        <button type="button" class="btn utama" data-tab="kalkulator">Kalkulator</button>
+                        <button type="button" class="btn" data-tab="benchmark">Performa</button>
+                        <button type="button" class="btn" data-tab="analisis">Analisis</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kartu besar">
+                <h2>Apa yang diukur di sini?</h2>
+                <p>
+                    Aplikasi membandingkan <strong>running time</strong> dua cara menghitung faktorial yang dipakai
+                    oleh kombinasi. Pada algoritma iteratif, faktorial dihitung dengan perulangan <code>for</code>.
+                    Pada algoritma rekursif, faktorial dihitung dengan <code>n! = n &times; (n&minus;1)!</code>
+                    sampai kasus dasar n = 0 atau 1.
+                    Karena keduanya memanggil tiga faktorial (n, r, dan n&minus;r), jumlah langkahnya sama-sama
+                    sebanding dengan n. Selisih waktu yang terlihat berasal dari overhead pemanggilan fungsi,
+                    dan rekursif punya batas kedalaman stack.
+                </p>
+            </div>
+        </section>
+
+        <!-- ===================== TAB: DATASET ===================== -->
+        <section id="tab-dataset" class="tab">
+            <h1 class="judul-tab">Dataset Pemain FIFA 17</h1>
+
+            <div class="kartu besar">
+                <p>Dataset dimuat otomatis saat halaman dibuka. Klik tombol di bawah untuk memuat ulang.</p>
+
+                <button type="button" class="btn utama" id="tombolMuatData">
+                    Muat Dataset
+                </button>
+
+                <p id="statusDataset" class="status">Dataset belum dimuat.</p>
+            </div>
+
+            <div class="grid-4">
+                <div class="kartu">
+                    <span class="label">Baris dibaca</span>
+                    <span class="angka" id="dsBaris">-</span>
+                    <span class="sub">tidak termasuk header</span>
+                </div>
+                <div class="kartu">
+                    <span class="label">Pemain valid</span>
+                    <span class="angka" id="dsValid">-</span>
+                    <span class="sub">batas atas n di kalkulator</span>
+                </div>
+                <div class="kartu">
+                    <span class="label">ID unik</span>
+                    <span class="angka" id="dsIdUnik">-</span>
+                    <span class="sub">kolom ID</span>
+                </div>
+                <div class="kartu">
+                    <span class="label">Baris ditolak</span>
+                    <span class="angka" id="dsDitolak">-</span>
+                    <span class="sub">nama kosong atau Overall bukan angka</span>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="kartu besar">
+                    <h2>Sumber dan berkas</h2>
+                    <dl class="rincian">
+                        <dt>Sumber</dt>
+                        <dd>Kaggle, FIFA/Football Players Stats Dataset (bryanb)</dd>
+                        <dt>Tautan</dt>
+                        <dd><a href="https://www.kaggle.com/datasets/bryanb/fifa-player-stats-database" target="_blank" rel="noopener">kaggle.com/datasets/bryanb/fifa-player-stats-database</a></dd>
+                        <dt>Nama berkas</dt>
+                        <dd>FIFA17_official_data.csv</dd>
+                        <dt>Lokasi</dt>
+                        <dd>data/FIFA17_official_data.csv</dd>
+                        <dt>Jumlah kolom</dt>
+                        <dd id="dsKolom">-</dd>
+                        <dt>Rentang nilai</dt>
+                        <dd id="dsRentang">-</dd>
+                        <dt>Status validasi</dt>
+                        <dd><span class="badge" id="dsStatus">Belum dimuat</span></dd>
+                    </dl>
+                    <p class="catatan" id="dsCatatanDitolak"></p>
+                </div>
+
+                <div class="kartu besar">
+                    <h2>Kolom yang dipakai</h2>
+                    <div class="tabel-geser">
+                        <table class="kecil">
+                            <thead>
+                                <tr><th>Kolom</th><th>Peran</th><th>Status</th></tr>
+                            </thead>
+                            <tbody id="dsTabelKolom"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kartu besar">
+                <h2>Contoh data (lima baris pertama)</h2>
+                <div id="daftarPemain" class="tabel-geser"></div>
+            </div>
+
+            <div class="kartu besar">
+                <h2>Seluruh nama kolom</h2>
+                <p id="dsHeader" class="header-kolom">-</p>
+            </div>
+        </section>
+
+        <!-- ===================== TAB: KALKULATOR ===================== -->
+        <section id="tab-kalkulator" class="tab">
+            <h1 class="judul-tab">Kalkulator Kombinasi Pemilihan</h1>
+
+            <div class="grid-2">
+                <div class="kartu besar">
+                    <h2>Input</h2>
+
+                    <div class="isian">
+                        <label for="jumlahPemain">Jumlah pemain (n)</label>
+                        <input type="number" id="jumlahPemain" min="0">
+                    </div>
+
+                    <div class="isian">
+                        <label for="jumlahPilihan">Jumlah pemain yang dipilih (r)</label>
+                        <input type="number" id="jumlahPilihan" min="0">
+                    </div>
+
+                    <div class="isian">
+                        <label for="metode">Metode algoritma</label>
+                        <select id="metode">
+                            <option value="iteratif">Iteratif</option>
+                            <option value="rekursif">Rekursif</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="btn utama" id="tombolHitung">
+                        Hitung Kombinasi
+                    </button>
+                </div>
+
+                <div class="kartu besar sorot">
+                    <h2>Hasil Perhitungan</h2>
+                    <div id="hasil" class="hasil">
+                        <p>Hasil perhitungan akan muncul di sini.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TAB: PERFORMA (BENCHMARK) ===================== -->
+        <section id="tab-benchmark" class="tab">
+            <h1 class="judul-tab">Perbandingan Waktu Eksekusi</h1>
+
+            <div class="kartu besar">
+                <h2>Pengaturan</h2>
+
+                <div class="isian">
+                    <label for="ukuranInput">Ukuran input n (pisahkan dengan koma)</label>
+                    <input type="text" id="ukuranInput" value="1, 10, 50, 100, 500, 1000, 5000, 10000">
+                </div>
+
+                <div class="baris-kontrol">
+                    <div class="isian">
+                        <label for="pilihanR">Nilai r</label>
+                        <select id="pilihanR">
+                            <option value="setengah">r = n / 2</option>
+                            <option value="satu">r = 1</option>
+                            <option value="penuh">r = n</option>
+                        </select>
+                    </div>
+
+                    <label class="centang">
+                        <input type="checkbox" id="skalaLog"> Skala logaritmik (sumbu Y)
+                    </label>
+                </div>
+
+                <div class="aksi">
+                    <button type="button" class="btn utama" id="tombolBenchmark">Uji Waktu Eksekusi</button>
+                    <button type="button" class="btn" id="tombolSkalaDataset">Pakai skala dataset</button>
+                </div>
+
+                <p id="statusBenchmark" class="status"></p>
+            </div>
+
+            <div class="kartu besar">
+                <h2>Tabel Perbandingan</h2>
+                <div class="tabel-geser">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ukuran Input (n)</th>
+                                <th>r</th>
+                                <th>Waktu Iteratif (ms)</th>
+                                <th>Waktu Rekursif (ms)</th>
+                                <th>Rasio Rek/Iter</th>
+                                <th>Operasi Iteratif</th>
+                                <th>Operasi Rekursif</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelWaktu">
+
+                        </tbody>
+                    </table>
+                </div>
+                <p class="catatan">
+                    Waktu adalah rata-rata dari 1000 kali eksekusi. Operasi adalah jumlah iterasi (iteratif)
+                    atau jumlah pemanggilan fungsi (rekursif). "Stack overflow" berarti rekursi terlalu dalam
+                    untuk browser.
+                </p>
+            </div>
+
+            <div class="kartu besar">
+                <h2>Grafik Perbandingan Waktu Eksekusi</h2>
+                <div class="kotak-grafik">
+                    <canvas id="grafikWaktu"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== TAB: ANALISIS ===================== -->
+        <section id="tab-analisis" class="tab">
+            <h1 class="judul-tab">Analisis Kompleksitas</h1>
+
+            <div class="grid-2">
+                <div class="kartu besar">
+                    <h2>Iteratif</h2>
+                    <p>Tiga perulangan, masing-masing berjalan n, r, dan n&minus;r kali.</p>
+                    <p class="rumus">T(n, r) = n + r + (n &minus; r) = 2n</p>
+                    <p>Kelas kompleksitas waktu <strong>&Theta;(n)</strong>. Ruang tambahan <strong>O(1)</strong>.</p>
+                </div>
+
+                <div class="kartu besar">
+                    <h2>Rekursif</h2>
+                    <p>Satu faktorial memenuhi relasi rekurensi berikut.</p>
+                    <p class="rumus">T(m) = T(m &minus; 1) + c, T(1) = c</p>
+                    <p>
+                        Solusinya T(m) = c &middot; m, sehingga tiga faktorial menghasilkan <strong>&Theta;(n)</strong>.
+                        Ruang tambahan <strong>O(n)</strong> karena kedalaman stack.
+                    </p>
+                </div>
+            </div>
+
+            <div class="kartu besar">
+                <h2>Hal yang perlu diperhatikan</h2>
+                <ul class="poin">
+                    <li>Jumlah operasi selalu 2n berapa pun nilai r, jadi tidak ada skenario terbaik dan terburuk yang berbeda.</li>
+                    <li>Selisih waktu kedua algoritma hanya faktor konstanta (overhead pemanggilan fungsi), bukan perbedaan kelas kompleksitas.</li>
+                    <li>Rekursif dapat mengalami stack overflow pada n yang sangat besar. Batas pastinya bergantung pada browser.</li>
+                    <li>Tipe <code>Number</code> JavaScript membatasi perhitungan hasil: n lebih dari 170 menghasilkan <code>Infinity</code>, dan hasil hanya akurat untuk n kecil. Batas ini tidak memengaruhi pengukuran waktu.</li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="kaki">
+        Football Analyzer &middot; Tugas Besar Analisis Kompleksitas Algoritma
+    </footer>
+
+    <!-- Menghubungkan JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,421 @@
+/* =====================================================================
+   FOOTBALL ANALYZER - tema pixel pink
+   Gaya: font pixel, tepi kotak bergerigi (pixel border), latar langit
+   malam berbintang. Struktur: navbar pil, kartu, grid dashboard.
+   ===================================================================== */
+
+:root {
+    --font-angka: "VT323", "Courier New", monospace;
+    --bg: #14031a;
+    --bg-2: #1e0728;
+    --panel: #2a0d3a;
+    --panel-2: #3a1450;
+    --garis: #ff6fb5;
+    --pink: #ff8fcf;
+    --pink-tua: #ff4fa3;
+    --pink-muda: #ffd1ec;
+    --teks: #ffeaf6;
+    --redup: #d9a7c9;
+    --px: 4px; /* satu "pixel" tepi */
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; background: var(--bg-2); }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--teks);
+    font-family: "Pixelify Sans", "Courier New", monospace;
+    font-size: 19px;
+    line-height: 1.55;
+    background:
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(255, 79, 163, 0.28), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(255, 143, 207, 0.14), transparent 70%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    background-attachment: fixed;
+}
+
+h1, h2, h3 { margin: 0; font-weight: 600; }
+h2 { font-size: 1.6rem; margin-bottom: 14px; color: var(--pink-muda); }
+h3 { font-size: 1.2rem; margin: 22px 0 10px; color: var(--pink); }
+p  { margin: 0 0 12px; }
+code {
+    background: var(--bg);
+    border: 2px solid var(--panel-2);
+    padding: 0 6px;
+    color: var(--pink);
+    font-family: inherit;
+}
+strong { color: var(--pink-muda); }
+
+/* ---------- Bintang ---------- */
+.bintang {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+.bintang i {
+    position: absolute;
+    background: var(--pink-muda);
+    animation: kedip 3s steps(2) infinite;
+}
+@keyframes kedip {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0.2; }
+}
+
+/* ---------- Navbar ---------- */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 14px 32px;
+    background: rgba(20, 3, 26, 0.92);
+    border-bottom: var(--px) solid var(--garis);
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.logo {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    background: var(--pink-tua);
+    color: var(--bg);
+    font-family: "Press Start 2P", monospace;
+    font-size: 16px;
+    box-shadow:
+        0 calc(var(--px) * -1) 0 0 var(--pink-muda),
+        0 var(--px) 0 0 var(--pink-muda),
+        calc(var(--px) * -1) 0 0 0 var(--pink-muda),
+        var(--px) 0 0 0 var(--pink-muda);
+}
+.brand-nama {
+    font-family: "Press Start 2P", monospace;
+    font-size: 14px;
+    color: var(--pink-muda);
+}
+
+.nav-pill {
+    display: flex;
+    gap: 6px;
+    padding: 6px;
+    background: var(--bg);
+    box-shadow:
+        0 calc(var(--px) * -1) 0 0 var(--garis),
+        0 var(--px) 0 0 var(--garis),
+        calc(var(--px) * -1) 0 0 0 var(--garis),
+        var(--px) 0 0 0 var(--garis);
+}
+.nav-pill button {
+    font: inherit;
+    font-size: 1.05rem;
+    color: var(--teks);
+    background: transparent;
+    border: 0;
+    padding: 8px 18px;
+    cursor: pointer;
+}
+.nav-pill button:hover { color: var(--pink); }
+.nav-pill button.aktif {
+    background: var(--pink);
+    color: var(--bg);
+}
+
+/* ---------- Tata letak ---------- */
+.wadah {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 36px 24px 60px;
+}
+
+.tab { display: none; }
+.tab.aktif { display: block; }
+
+.judul-tab {
+    font-family: "Press Start 2P", monospace;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    color: var(--pink-muda);
+    text-shadow: 4px 4px 0 var(--pink-tua);
+    margin-bottom: 30px;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin: 36px 0 28px;
+}
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    margin-bottom: 28px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 10px 0;
+}
+.hero-teks { max-width: 640px; }
+
+.lencana {
+    display: inline-block;
+    padding: 4px 14px;
+    margin-bottom: 22px;
+    font-size: 0.95rem;
+    color: var(--bg);
+    background: var(--pink-muda);
+}
+
+.hero h1 {
+    font-family: "Press Start 2P", monospace;
+    font-size: 2.6rem;
+    line-height: 1.35;
+    color: #fff;
+    text-shadow: 5px 5px 0 var(--pink-tua);
+    margin-bottom: 22px;
+}
+.lead { font-size: 1.25rem; color: var(--redup); }
+
+.hero-gambar {
+    flex: 0 0 auto;
+    width: 220px;
+    height: 220px;
+    animation: melayang 2.4s steps(4) infinite;
+}
+.hero-gambar svg { width: 100%; height: 100%; shape-rendering: crispEdges; }
+@keyframes melayang {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+}
+
+.aksi { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px; }
+
+/* ---------- Kartu (kotak pixel) ---------- */
+.kartu {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px 22px;
+    background: var(--panel);
+    box-shadow:
+        0 calc(var(--px) * -1) 0 0 var(--garis),
+        0 var(--px) 0 0 var(--garis),
+        calc(var(--px) * -1) 0 0 0 var(--garis),
+        var(--px) 0 0 0 var(--garis);
+}
+.kartu.besar {
+    display: block;
+    padding: 26px 30px;
+    margin-bottom: 28px;
+}
+.grid-2 > .kartu.besar { margin-bottom: 0; }
+.kartu.sorot {
+    background: var(--panel-2);
+    box-shadow:
+        0 calc(var(--px) * -1) 0 0 var(--pink-tua),
+        0 var(--px) 0 0 var(--pink-tua),
+        calc(var(--px) * -1) 0 0 0 var(--pink-tua),
+        var(--px) 0 0 0 var(--pink-tua);
+}
+
+.kartu .label { color: var(--redup); font-size: 1rem; }
+.kartu .angka {
+    font-family: "Press Start 2P", monospace;
+    font-size: 1.5rem;
+    color: #fff;
+    margin: 6px 0;
+}
+.kartu .sub { color: var(--redup); font-size: 0.95rem; }
+
+.badge {
+    align-self: flex-start;
+    margin: 6px 0;
+    padding: 4px 14px;
+    font-size: 1.05rem;
+    color: var(--bg);
+    background: var(--pink-muda);
+}
+.badge.ok    { background: var(--pink); }
+.badge.gagal { background: #ff6b81; }
+
+/* ---------- Langkah, rincian, poin ---------- */
+.langkah { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.langkah li { display: flex; gap: 14px; align-items: flex-start; }
+.langkah .no {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    background: var(--pink);
+    color: var(--bg);
+    font-weight: 600;
+}
+
+.rincian {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 10px 14px;
+    margin: 0;
+}
+.rincian dt { color: var(--redup); }
+.rincian dd { margin: 0; color: #fff; word-break: break-word; }
+
+.poin { margin: 0; padding-left: 22px; display: grid; gap: 10px; }
+.poin li::marker { color: var(--pink); }
+
+.rumus {
+    padding: 12px 16px;
+    background: var(--bg);
+    border-left: var(--px) solid var(--pink-tua);
+    color: var(--pink-muda);
+}
+
+/* ---------- Form ---------- */
+.isian { display: grid; gap: 6px; margin-bottom: 18px; }
+.isian label, .centang { color: var(--pink-muda); }
+.baris-kontrol { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; }
+.baris-kontrol .isian { min-width: 200px; }
+.centang { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; cursor: pointer; }
+
+input[type="number"],
+input[type="text"],
+select {
+    width: 100%;
+    font: inherit;
+    font-size: 1.05rem;
+    color: var(--teks);
+    background: var(--bg);
+    border: 3px solid var(--garis);
+    border-radius: 0;
+    padding: 9px 12px;
+    outline: none;
+}
+input:focus, select:focus { border-color: var(--pink-muda); }
+input[type="checkbox"] {
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    background: var(--bg);
+    border: 3px solid var(--garis);
+    cursor: pointer;
+}
+input[type="checkbox"]:checked { background: var(--pink); box-shadow: inset 0 0 0 3px var(--bg); }
+
+/* ---------- Tombol ---------- */
+.btn {
+    font: inherit;
+    font-size: 1.05rem;
+    color: var(--pink-muda);
+    background: var(--panel-2);
+    border: 0;
+    padding: 10px 22px;
+    cursor: pointer;
+    box-shadow:
+        0 calc(var(--px) * -1) 0 0 var(--garis),
+        0 var(--px) 0 0 var(--garis),
+        calc(var(--px) * -1) 0 0 0 var(--garis),
+        var(--px) 0 0 0 var(--garis);
+    margin: var(--px);
+}
+.btn:hover { background: var(--panel); color: #fff; }
+.btn:active { transform: translate(2px, 2px); }
+.btn.utama {
+    color: var(--bg);
+    background: var(--pink);
+    box-shadow:
+        0 calc(var(--px) * -1) 0 0 var(--pink-muda),
+        0 var(--px) 0 0 var(--pink-muda),
+        calc(var(--px) * -1) 0 0 0 var(--pink-muda),
+        var(--px) 0 0 0 var(--pink-muda);
+}
+.btn.utama:hover { background: var(--pink-muda); }
+.btn:disabled { opacity: 0.5; cursor: wait; }
+
+/* ---------- Status, hasil, daftar ---------- */
+.status { margin-top: 16px; color: var(--pink); min-height: 1.5em; }
+.hasil p { margin-bottom: 8px; }
+.daftar { line-height: 2; color: var(--teks); }
+
+/* ---------- Tabel ---------- */
+.tabel-geser { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; min-width: 720px; }
+th, td {
+    padding: 10px 14px;
+    text-align: left;
+    border: 2px solid var(--panel-2);
+}
+th { background: var(--panel-2); color: var(--pink-muda); font-weight: 600; }
+tbody tr:nth-child(even) { background: rgba(255, 143, 207, 0.06); }
+.catatan { margin-top: 14px; color: var(--redup); font-size: 0.95rem; }
+
+.kotak-grafik { position: relative; min-height: 320px; }
+
+/* ---------- Footer ---------- */
+.kaki {
+    position: relative;
+    z-index: 1;
+    padding: 22px;
+    text-align: center;
+    color: var(--redup);
+    border-top: var(--px) solid var(--panel-2);
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 960px) {
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .grid-2 { grid-template-columns: 1fr; }
+    .hero { flex-direction: column-reverse; align-items: flex-start; }
+    .hero-gambar { width: 150px; height: 150px; }
+    .topbar { flex-direction: column; align-items: flex-start; padding: 14px 18px; }
+    .nav-pill { max-width: 100%; overflow-x: auto; }
+    .hero h1 { font-size: 1.7rem; }
+}
+@media (max-width: 560px) {
+    .grid-4 { grid-template-columns: 1fr; }
+    .rincian { grid-template-columns: 1fr; gap: 2px 0; }
+    .rincian dd { margin-bottom: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bintang i, .hero-gambar { animation: none; }
+}
+
+/* ---------- Font angka: VT323 lebih jelas untuk digit (5 dan 2 tidak mirip huruf) ---------- */
+td, input, select, code, .rincian dd, .hasil, .daftar, .rumus, .kartu .sub {
+    font-family: var(--font-angka);
+    font-size: 1.3rem;
+}
+th { font-size: 1.05rem; }
+.kotak-grafik { min-height: 380px; }
+
+/* input memakai font angka juga (aturan ini harus di bawah aturan input di atas) */
+input[type="number"], input[type="text"], select {
+    font-family: var(--font-angka);
+    font-size: 1.3rem;
+}
+
+/* ---------- Halaman Dataset ---------- */
+.status, h3, .badge { font-family: var(--font-angka); font-size: 1.3rem; }
+a { color: var(--pink); }
+table.kecil { min-width: 0; }
+table.kecil th, table.kecil td { padding: 8px 12px; }
+.header-kolom { color: var(--redup); word-break: break-word; }
+.rincian dd .badge { margin: 0; }
