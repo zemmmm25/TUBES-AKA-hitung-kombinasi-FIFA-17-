@@ -1,13 +1,4 @@
-// =====================================================================
-// FOOTBALL ANALYZER - Tugas Besar AKA
-// Membandingkan algoritma ITERATIF vs REKURSIF untuk menghitung
-// kombinasi C(n, r) = n! / (r! (n-r)!) berbasis faktorial.
-// Penanda: [BARU] = ditambahkan, [UBAH] = diubah dari kodemu.
-// =====================================================================
-
-// ---------------------------------------------------------------------
-// 1. ALGORITMA UTAMA (kode asli, tidak diubah)
-// ---------------------------------------------------------------------
+//faktorial
 function faktorialIteratif(n) {
     let hasil = 1;
 
@@ -23,6 +14,7 @@ function faktorialRekursif(n){
         return faktorialRekursif(n-1) * n
     }
 }
+//kombinasi
 function kombinasiIteratif(n,r){
     if ((n % 1) !== 0 || r % 1 !== 0 || n < 0 || r <  0|| r > n){
         return null;
@@ -58,10 +50,7 @@ function kombinasiRekursif(n,r){
     return hasilKombinasi;
 }
 
-// ---------------------------------------------------------------------
-// 2. PENGHITUNG JUMLAH OPERASI (kode asli, tidak diubah)
-//    Sekarang dipakai: hasilnya jadi kolom "Operasi" di tabel benchmark
-// ---------------------------------------------------------------------
+//perhitungan jumlah oprasi
 function hitungOpIteratif(n){
     let jumlahOperasi = 0
     for (let i = 1; i <= n; i++) {
@@ -315,8 +304,10 @@ async function muatDataset() {
         indeksKlub = cariIndeksKolom("Club");
         console.log("Header dataset:", headerCSV);
 
-        inputPemain.max = totalPemain;
-        inputPemain.placeholder = "Maksimal " + totalPemain;
+        // [UBAH] batas input kalkulator = 170 (batas faktorial di tipe Number JavaScript),
+        // bukan jumlah pemain dataset. Dataset (17560) tetap dipakai sebagai skala di tab Performa.
+        inputPemain.max = Math.min(totalPemain, 170);
+        inputPemain.placeholder = "Maksimal " + Math.min(totalPemain, 170);
 
         // [UBAH] baris status yang dobel dihapus, console.log(dataPemain) dihapus
         statusDataset.textContent = "Dataset berhasil dimuat! Total pemain: " + totalPemain;
